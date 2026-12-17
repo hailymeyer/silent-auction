@@ -34,8 +34,13 @@ database rules that let the game read and write under `silentauction/`.
 - The TV shows only the winner's name, never prices or items.
 - Category round: 10 seconds to submit one of your items. Each item goes to at most one
   category. Number of categories = number of players (see open questions).
-- Voting: one vote per category for an item that is not yours. Each vote scores 1 point for the
-  item's owner. Ties in a category all win. Points add up for the final ranking.
+- Voting: one vote per category, and you may vote for your own item. Each vote scores 1 point for
+  the item's owner (a self-vote scores you 1 point). Ties in a category all win. Points add up
+  for the final ranking.
+- A category with only one entry wins automatically, with no vote. It scores no points, since
+  nobody voted.
+- Categories: the pool in `items.js` holds 25 to 30 categories (placeholder list for now), and
+  each game draws one per player.
 
 ## Open questions and assumptions
 
@@ -43,8 +48,8 @@ database rules that let the game read and write under `silentauction/`.
 - **Clip use:** Ella's clip plays on every auction item, 3 loops with a 0.5-second gap. The clips
   are drawn without repeats per game. If an item count goes past 20, the pool reshuffles, so
   clips repeat. A 4-player game uses 10 items and an 8-player game uses 20.
-- **Categories:** the notes say "as many categories as players" and also "25 to 30 categories."
-  The code uses the player count.
+- **Auto-win points:** a single-entry category wins with no points. If it should score 1 point
+  for the owner, that's a one-line change.
 - **Vote timer:** 20 seconds is a placeholder.
 - **Clocks:** phones count down from the TV's timestamp, so a phone with a badly wrong clock
   will show the wrong time.

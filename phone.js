@@ -165,8 +165,7 @@
     }
     if (ph === 'vote' && r.startsWith('vote:')) {
       $('voteText').textContent = state.catText || '';
-      const opts = (state.options || []).filter((o) => o.owner !== me);
-      radioList('voteList', opts);
+      radioList('voteList', state.options || []);
       return show('votePh');
     }
     $('waitMsg').textContent = ph === 'lobby'

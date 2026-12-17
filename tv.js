@@ -260,7 +260,16 @@
   // Voting: each player votes once per category for an item that is not their own.
   function startVotes() {
     G.phase = 'vote';
-    G.voteList = G.catSubs.map((s, i) => (s && s.length ? i : -1)).filter((i) => i >= 0);
+    // A category with one entry wins automatically (no vote). Entries with no votes score nothing.
+    G.catSubs.forEach((subs, i) => {
+      if (subs && subs.length === 1) {
+        G.catResults[i] = {
+          cat: G.cats[i],
+          winners: [{ name: subs[0].item.name, owner: subs[0].owner }],
+        };
+      }
+    });
+    G.voteList = G.catSubs.map((s, i) => (s && s.length >= 2 ? i : -1)).filter((i) => i >= 0);
     G.votePos = 0;
     publish();
     nextVote();
@@ -287,7 +296,7 @@
       const a = G.acts[voter];
       if (!a || a.round !== round || a.kind !== 'vote') return;
       const opt = G.options.find((o) => o.key === a.value);
-      if (!opt || opt.owner === voter) return;
+      if (!opt) return;   // players may vote for their own item; a self-vote still scores 1 point
       counts[opt.key]++;
       G.points[opt.owner] = (G.points[opt.owner] || 0) + 1;
     });
