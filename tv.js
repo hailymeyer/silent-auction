@@ -11,10 +11,13 @@
 
   const params = new URLSearchParams(location.search);
   if (!params.get('room')) {
-    location.search = '?room=' + randomCode();
+    params.set('room', randomCode());
+    location.search = params.toString();
     return;
   }
   const room = params.get('room').toUpperCase();
+  // Solo test mode: tv.html?room=CODE&bots=3 adds computer players, so one screen can run a game.
+  const botCount = Math.min(7, parseInt(params.get('bots') || '0', 10) || 0);
   const T = new SATransport(room);
 
   const joinUrl = new URL('phone.html', location.href);
@@ -24,7 +27,9 @@
 
   const G = {
     phase: 'lobby',
-    players: {},        // id -> {name, sprite}
+    players: {},        // id -> {name, sprite} (from phones)
+    bots: {},           // id -> {name, sprite} (solo test mode)
+    botActs: {},        // bot id -> latest action, kept apart from phone actions
     acts: {},           // id -> latest phone action {round, kind, value}
     money: {},
     items: {},          // id -> [{key, name, clues}]
@@ -38,8 +43,10 @@
     options: [], voteList: [], votePos: 0,
   };
 
-  const ids = () => Object.keys(G.players);
-  const nameOf = (id) => (G.players[id] && G.players[id].name) || '?';
+  const everyone = () => ({ ...G.players, ...G.bots });
+  const ids = () => Object.keys(everyone());
+  const nameOf = (id) => (everyone()[id] && everyone()[id].name) || '?';
+  const actOf = (id) => (G.bots[id] ? G.botActs[id] : G.acts[id]);
 
   function esc(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -69,7 +76,7 @@
 
   // ---- Lobby ----
   function renderRoster() {
-    $('roster').innerHTML = ids().map((id) => `<li>${esc(nameOf(id))} (${esc(G.players[id].sprite || '')})</li>`).join('');
+    $('roster').innerHTML = ids().map((id) => `<li>${esc(nameOf(id))} (${esc(everyone()[id].sprite || '')})</li>`).join('');
     $('startBtn').disabled = ids().length < SA.MIN_PLAYERS;
   }
 
@@ -88,6 +95,30 @@
     G.endsAt = Date.now() + seconds * 1000;
     G.onEnd = onEnd;
     G.clueShown = 0;
+    if (botCount) scheduleBots(G.round, seconds);
+  }
+
+  // Solo test mode: each bot acts once at a random moment in the round.
+  function scheduleBots(round, seconds) {
+    Object.keys(G.bots).forEach((id) => {
+      const delay = 1000 + Math.random() * Math.max(0, seconds - 2) * 1000;
+      setTimeout(() => botAct(id, round), delay);
+    });
+  }
+
+  function botAct(id, round) {
+    if (G.round !== round || !G.bots[id]) return;
+    const act = (kind, value) => { G.botActs[id] = { round, kind, value }; };
+    if (round.startsWith('item:')) {
+      const money = G.money[id] || 0;
+      if (money >= 1 && Math.random() < 0.7) act('bid', 1 + Math.floor(Math.random() * Math.min(40, money)));
+    } else if (round.startsWith('cat:')) {
+      const mine = G.items[id] || [];
+      if (mine.length && Math.random() < 0.7) act('sub', pick(mine).key);
+    } else if (round.startsWith('vote:')) {
+      const choices = G.options.filter((o) => G.options.length < 3 || o.owner !== id);
+      if (choices.length && Math.random() < 0.9) act('vote', pick(choices).key);
+    }
   }
 
   function addClue(i) {
@@ -190,7 +221,7 @@
     G.round = null;
 
     const bids = ids()
-      .map((id) => ({ id, a: G.acts[id] }))
+      .map((id) => ({ id, a: actOf(id) }))
       .filter(({ a }) => a && a.round === round && a.kind === 'bid')
       .map(({ id, a }) => ({ id, amount: Number(a.value) }))
       .filter((b) => Number.isInteger(b.amount) && b.amount >= 1 && b.amount <= Math.min(SA.MAX_BID, G.money[b.id]));
@@ -244,7 +275,7 @@
     G.round = null;
     const subs = [];
     ids().forEach((id) => {
-      const a = G.acts[id];
+      const a = actOf(id);
       if (!a || a.round !== round || a.kind !== 'sub') return;
       const idx = G.items[id].findIndex((it) => it.key === a.value);
       if (idx < 0) return;
@@ -295,7 +326,7 @@
     const counts = {};
     G.options.forEach((o) => { counts[o.key] = 0; });
     ids().forEach((voter) => {
-      const a = G.acts[voter];
+      const a = actOf(voter);
       if (!a || a.round !== round || a.kind !== 'vote') return;
       const opt = G.options.find((o) => o.key === a.value);
       if (!opt) return;
@@ -336,6 +367,9 @@
     publish();
   }
 
+  for (let i = 1; i <= botCount; i++) {
+    G.bots['bot' + i] = { name: 'Bot ' + i, sprite: SA.SPRITES[(i + 2) % SA.SPRITES.length] };
+  }
   show('lobby');
   renderRoster();
 })();
