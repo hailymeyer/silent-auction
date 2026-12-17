@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silent Auction (TV)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="tv">
+<section id="lobby" class="screen">
+  <h1>Silent Auction</h1>
+  <p>Join on your phone at <span id="joinUrl"></span></p>
+  <p>Room code: <strong id="roomCode"></strong></p>
+  <ul id="roster"></ul>
+  <button id="startBtn" disabled>Start game</button>
+</section>
+
+<section id="auction" class="screen hidden">
+  <div class="left"><img id="ella" alt="" style="visibility:hidden"></div>
+  <div class="right">
+    <div id="box">?</div>
+    <div id="timer"></div>
+    <ul id="clues"></ul>
+    <p id="result"></p>
+  </div>
+</section>
+
+<section id="cat" class="screen hidden">
+  <h2>Category</h2>
+  <p id="catText" class="big"></p>
+  <div id="catTimer"></div>
+  <p id="catInfo"></p>
+</section>
+
+<section id="vote" class="screen hidden">
+  <h2>Vote for the best fit</h2>
+  <p id="voteText" class="big"></p>
+  <ul id="options"></ul>
+  <div id="voteTimer"></div>
+</section>
+
+<section id="end" class="screen hidden">
+  <h2>Final scores</h2>
+  <ol id="scores"></ol>
+  <h3>Categories</h3>
+  <ul id="catResults"></ul>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="items.js"></script>
+<script src="shared.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>

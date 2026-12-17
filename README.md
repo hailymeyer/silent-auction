@@ -1,1 +1,52 @@
-# silent-auction
+# Silent Auction
+
+Browser game for the TV and phones. The TV runs the game; phones bid, submit items and vote.
+
+## Files
+
+- `tv.html` / `tv.js`: the TV. Open it on the big screen. It creates a room code and
+  shows the join address.
+- `phone.html` / `phone.js`: the phone page. Players join with the room code or
+  `phone.html?room=CODE`.
+- `shared.js`: rules constants, helpers and the sync layer.
+- `items.js`: items and categories. **Placeholder content**, to be replaced with the real list.
+- `config.js`: Firebase config (see below).
+- `assets/ella/ella_01.gif` to `ella_10.gif`: Ella's host clips (360x640, 3 seconds each).
+
+## Running it
+
+Single browser (for testing): serve the folder over HTTP (for example `python3 -m http.server`),
+open `tv.html` in one tab and `phone.html?room=CODE` in another, using the code shown on the TV.
+
+Multiple devices: paste your Firebase web config into `config.js`. The TV and phones then sync
+through the Realtime Database. Use the same Firebase project as DawnCorp, or a new one, and add
+database rules that let the game read and write under `silentauction/`.
+
+## Rules implemented
+
+- 4 or more players, each starts with $100.
+- Items needed = players x 2.5, rounded up. The auction keeps going until every player has at
+  least 2 items.
+- Each item: 15 seconds. Clues appear at 12, 8 and 4 seconds remaining. Bids are $1 to $99 and
+  must be within the bidder's money. Not bidding counts as passing.
+- Highest bid wins and pays. Ties go to the bidder with fewer items, then random.
+- No valid bids: a random player gets the item for free.
+- The TV shows only the winner's name, never prices or items.
+- Category round: 10 seconds to submit one of your items. Each item goes to at most one
+  category. Number of categories = number of players (see open questions).
+- Voting: one vote per category for an item that is not yours. Each vote scores 1 point for the
+  item's owner. Ties in a category all win. Points add up for the final ranking.
+
+## Open questions and assumptions
+
+- **Clue timing:** I read "12, 8 and 4 seconds" as seconds remaining on the 15-second timer.
+- **Clip use:** Ella's clip plays on every auction item, 3 loops with a 0.5-second gap. The clips
+  are drawn without repeats per game. If an item count goes past 10, the pool reshuffles, so
+  clips repeat. Your note said "10 clips for 10 questions," so this needs a decision.
+- **Categories:** the notes say "as many categories as players" and also "25 to 30 categories."
+  The code uses the player count.
+- **Vote timer:** 20 seconds is a placeholder.
+- **Clocks:** phones count down from the TV's timestamp, so a phone with a badly wrong clock
+  will show the wrong time.
+- **Keypad:** digits are plain numbers. The ASL number signs aren't built yet.
+- **Items:** `items.js` holds 12 placeholder items and 8 placeholder categories.

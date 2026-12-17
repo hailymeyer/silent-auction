@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f7f5ef; color: #222; }
+.hidden { display: none !important; }
+
+/* TV */
+body.tv { height: 100vh; overflow: hidden; }
+.tv .screen { height: 100vh; padding: 2vh 3vw; }
+#lobby { text-align: center; }
+#roster { list-style: none; padding: 0; font-size: 2.5vw; }
+#startBtn { font-size: 2vw; padding: 1vh 2vw; }
+#auction { display: flex; }
+#auction .left { width: 50%; height: 100%; display: flex; align-items: center; justify-content: center; }
+#ella { max-height: 100%; max-width: 100%; object-fit: contain; }
+#auction .right { width: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#box { width: 22vw; height: 22vw; background: #333; color: #fff; font-size: 10vw; display: flex; align-items: center; justify-content: center; border-radius: 1vw; }
+#timer, #catTimer, #voteTimer { font-size: 5vw; font-weight: bold; margin: 2vh 0; }
+#clues { font-size: 2.6vw; }
+#result { font-size: 3vw; min-height: 4vh; }
+.big { font-size: 4.5vw; text-align: center; }
+#options { font-size: 3vw; list-style: none; padding: 0; text-align: center; }
+#scores, #catResults { font-size: 2.6vw; }
+
+/* Phone */
+body.phone { padding: 1.5rem; max-width: 480px; margin: 0 auto; }
+body.phone input { font-size: 1.2rem; padding: 0.5rem; width: 100%; margin: 0.3rem 0 0.8rem; }
+body.phone button { font-size: 1.1rem; padding: 0.6rem 0.9rem; margin: 0.2rem; }
+#sprites button.on { background: #222; color: #fff; }
+#keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.4rem; margin: 0.6rem 0; }
+#keypad button { font-size: 1.4rem; padding: 0.8rem; }
+#display { font-size: 2.4rem; font-weight: bold; text-align: center; }
+#clock { font-size: 1.6rem; text-align: right; min-height: 2rem; }

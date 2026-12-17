@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silent Auction</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="phone">
+<div id="clock"></div>
+
+<section id="join" class="screen">
+  <h1>Silent Auction</h1>
+  <label>Room code</label>
+  <input id="room" maxlength="4" autocomplete="off">
+  <label>Your name</label>
+  <input id="name" maxlength="12" autocomplete="off">
+  <label>Pick your sprite</label>
+  <div id="sprites"></div>
+  <button id="joinBtn">Join</button>
+  <p id="joinMsg"></p>
+</section>
+
+<section id="wait" class="screen hidden">
+  <p id="waitMsg"></p>
+</section>
+
+<section id="bid" class="screen hidden">
+  <p>Your money: $<span id="money"></span></p>
+  <div id="display">0</div>
+  <div id="keypad"></div>
+  <button id="bidBtn">Bid</button>
+  <p id="bidMsg"></p>
+</section>
+
+<section id="sub" class="screen hidden">
+  <p id="subText"></p>
+  <div id="subList"></div>
+  <button id="subBtn">Submit item</button>
+  <p id="subMsg"></p>
+</section>
+
+<section id="votePh" class="screen hidden">
+  <p id="voteText"></p>
+  <div id="voteList"></div>
+  <button id="voteBtn">Vote</button>
+  <p id="voteMsg"></p>
+</section>
+
+<section id="endPh" class="screen hidden">
+  <p>Your points: <strong id="pts"></strong></p>
+</section>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script src="config.js"></script>
+<script src="shared.js"></script>
+<script src="phone.js"></script>
+</body>
+</html>
