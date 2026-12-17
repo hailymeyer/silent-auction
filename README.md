@@ -55,4 +55,7 @@ database rules that let the game read and write under `silentauction/`.
 - **Clocks:** phones count down from the TV's timestamp, so a phone with a badly wrong clock
   will show the wrong time.
 - **Keypad:** digits are plain numbers. The ASL number signs aren't built yet.
-- **Items:** `items.js` holds 12 placeholder items and 8 placeholder categories.
+- **Items:** `items.js` now has the real 39 categories and 122 items. The items have no clues yet,
+  so the TV shows nothing for clues until they're written.
+- **Category pool:** the pool is 39, more than the 25 to 30 in the notes. Each game still draws
+  one per player.

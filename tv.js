@@ -91,8 +91,10 @@
   }
 
   function addClue(i) {
+    const text = G.current.clues[i];
+    if (!text) return;   // clues not written yet
     const li = document.createElement('li');
-    li.textContent = G.current.clues[i];
+    li.textContent = text;
     $('clues').appendChild(li);
   }
 
