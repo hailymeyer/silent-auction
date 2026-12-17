@@ -181,8 +181,8 @@
     $('clues').innerHTML = '';
     $('result').textContent = '';
     playClip();
+    startTimer(SA.AUCTION_SECONDS, resolveItem);   // start the timer before publishing so phones get the end time
     publish();
-    startTimer(SA.AUCTION_SECONDS, resolveItem);
   }
 
   function resolveItem() {
@@ -235,8 +235,8 @@
     show('cat');
     $('catText').textContent = G.catText;
     $('catInfo').textContent = 'Submit one of your items';
-    publish();
     startTimer(SA.CATEGORY_SECONDS, () => resolveCat(i));
+    publish();
   }
 
   function resolveCat(i) {
@@ -285,8 +285,8 @@
     show('vote');
     $('voteText').textContent = G.cats[i];
     $('options').innerHTML = G.options.map((o) => `<li>${esc(o.name)}</li>`).join('');
-    publish();
     startTimer(SA.VOTE_SECONDS, () => resolveVote(i));
+    publish();
   }
 
   function resolveVote(i) {
