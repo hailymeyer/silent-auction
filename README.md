@@ -34,9 +34,10 @@ database rules that let the game read and write under `silentauction/`.
 - The TV shows only the winner's name, never prices or items.
 - Category round: 10 seconds to submit one of your items. Each item goes to at most one
   category. Number of categories = number of players (see open questions).
-- Voting: one vote per category, and you may vote for your own item. Each vote scores 1 point for
-  the item's owner (a self-vote scores you 1 point). Ties in a category all win. Points add up
-  for the final ranking.
+- Voting: one vote per category. Each vote scores 1 point for the item's owner. In a category with
+  3 or more entries you can't vote for your own item. In a category with exactly 2 entries, you
+  can vote for either one, including your own (a self-vote scores you 1 point). Ties in a category
+  all win. Points add up for the final ranking.
 - A category with only one entry wins automatically, with no vote. It scores no points, since
   nobody voted.
 - Categories: the pool in `items.js` holds 25 to 30 categories (placeholder list for now), and

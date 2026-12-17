@@ -296,7 +296,10 @@
       const a = G.acts[voter];
       if (!a || a.round !== round || a.kind !== 'vote') return;
       const opt = G.options.find((o) => o.key === a.value);
-      if (!opt) return;   // players may vote for their own item; a self-vote still scores 1 point
+      if (!opt) return;
+      // Categories with 3+ entries: no voting for your own item. With 2 entries, self-votes are allowed.
+      const entries = G.options.length;
+      if (entries >= 3 && opt.owner === voter) return;
       counts[opt.key]++;
       G.points[opt.owner] = (G.points[opt.owner] || 0) + 1;
     });

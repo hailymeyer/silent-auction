@@ -165,7 +165,9 @@
     }
     if (ph === 'vote' && r.startsWith('vote:')) {
       $('voteText').textContent = state.catText || '';
-      radioList('voteList', state.options || []);
+      const opts = state.options || [];
+      // With 3+ entries you can't vote for your own item. With 2, you can vote for either.
+      radioList('voteList', opts.length >= 3 ? opts.filter((o) => o.owner !== me) : opts);
       return show('votePh');
     }
     $('waitMsg').textContent = ph === 'lobby'
