@@ -13,7 +13,7 @@ const SA = {
   RESULT_PAUSE_MS: 3000,        // pause to show a result before the next item
   CLIP_PLAY_MS: 3000,           // each Ella GIF is 3 seconds
   CLIP_GAP_MS: 500,             // pause between the 3 loops
-  CLIP_COUNT: 10,
+  CLIP_COUNT: 20,        // 10 originals plus 10 time-reversed copies (not mirrored)
   SPRITES: ['Dawn', 'Ryan', 'Tyler', 'Evan', 'Heidi', 'Haily', 'Ella', 'Aubry'],
 };
 

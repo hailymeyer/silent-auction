@@ -11,7 +11,7 @@ Browser game for the TV and phones. The TV runs the game; phones bid, submit ite
 - `shared.js`: rules constants, helpers and the sync layer.
 - `items.js`: items and categories. **Placeholder content**, to be replaced with the real list.
 - `config.js`: Firebase config (see below).
-- `assets/ella/ella_01.gif` to `ella_10.gif`: Ella's host clips (360x640, 3 seconds each).
+- `assets/ella/ella_01.gif` to `ella_10.gif`: Ella host clips: `ella_01` to `ella_10` are the originals, `ella_11` to `ella_20` are the same clips played in reverse (360x640, 3 seconds each).
 
 ## Running it
 
@@ -41,8 +41,8 @@ database rules that let the game read and write under `silentauction/`.
 
 - **Clue timing:** I read "12, 8 and 4 seconds" as seconds remaining on the 15-second timer.
 - **Clip use:** Ella's clip plays on every auction item, 3 loops with a 0.5-second gap. The clips
-  are drawn without repeats per game. If an item count goes past 10, the pool reshuffles, so
-  clips repeat. Your note said "10 clips for 10 questions," so this needs a decision.
+  are drawn without repeats per game. If an item count goes past 20, the pool reshuffles, so
+  clips repeat. A 4-player game uses 10 items and an 8-player game uses 20.
 - **Categories:** the notes say "as many categories as players" and also "25 to 30 categories."
   The code uses the player count.
 - **Vote timer:** 20 seconds is a placeholder.
